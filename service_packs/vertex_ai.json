@@ -1,0 +1,57 @@
+{
+  "service_key": "vertex_ai",
+  "display_name": "Vertex AI (1P Models & Endpoints)",
+  "api_name": "aiplatform.googleapis.com",
+  "classification_id_placeholder": "PLACEHOLDER_CLASSIFICATION_VERTEX_AI",
+  "default_priority": "P2",
+  "supports_spof_p1": true,
+  "primary_metrics": [
+    {
+      "metric_type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_count",
+      "label": "5xx / DEADLINE_EXCEEDED Error Rate",
+      "unit": "percent",
+      "presets": {
+        "conservative": 10.0,
+        "standard": 5.0,
+        "sensitive": 2.0
+      }
+    },
+    {
+      "metric_type": "aiplatform.googleapis.com/publisher/online_serving/model_invocation_latencies",
+      "label": "p95 Invocation Latency",
+      "unit": "seconds",
+      "presets": {
+        "conservative": 15.0,
+        "standard": 8.0,
+        "sensitive": 4.0
+      }
+    }
+  ],
+  "volume_guard": {
+    "window_minutes": 10,
+    "min_requests": 1000,
+    "min_errors": 100,
+    "sustained_duration_minutes": 5
+  },
+  "exclude_codes": ["499", "400"],
+  "required_telemetry": [
+    "Cloud Monitoring publisher model invocation & latency metrics",
+    "Provisioned Throughput / quota utilization metric to separate 429 vs 5xx",
+    "Inference request/error logging (enable sampling or exclusion filters to cap ingestion cost)",
+    "Cloud Trace IDs propagated from client gateway"
+  ],
+  "cost_guardrails": [
+    "Use log sampling or exclusion filters on 200 OK payloads before exporting to BigQuery.",
+    "Enforce require_partition_filter=true and maximum_bytes_billed on analytical log tables."
+  ],
+  "diagnostic_fields": [
+    "project_id",
+    "model_id",
+    "endpoint_topology",
+    "error_code_breakdown",
+    "latency_p50_p95_p99",
+    "quota_utilization_pct",
+    "sample_trace_ids",
+    "client_infra_health"
+  ]
+}

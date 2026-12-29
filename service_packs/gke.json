@@ -1,0 +1,55 @@
+{
+  "service_key": "gke",
+  "display_name": "Google Kubernetes Engine (GKE)",
+  "api_name": "container.googleapis.com",
+  "classification_id_placeholder": "PLACEHOLDER_CLASSIFICATION_GKE",
+  "default_priority": "P2",
+  "supports_spof_p1": true,
+  "primary_metrics": [
+    {
+      "metric_type": "kubernetes.io/node/status_condition",
+      "label": "NotReady Node Ratio",
+      "unit": "percent",
+      "presets": {
+        "conservative": 25.0,
+        "standard": 10.0,
+        "sensitive": 5.0
+      }
+    },
+    {
+      "metric_type": "kubernetes.io/container/restart_count",
+      "label": "CrashLoop Restart Spike",
+      "unit": "count_per_10m",
+      "presets": {
+        "conservative": 20.0,
+        "standard": 10.0,
+        "sensitive": 5.0
+      }
+    }
+  ],
+  "volume_guard": {
+    "window_minutes": 10,
+    "min_requests": 50,
+    "min_errors": 5,
+    "sustained_duration_minutes": 5
+  },
+  "exclude_codes": ["EVICTED_SPOT_PREEMPTION"],
+  "required_telemetry": [
+    "GKE System & Workload metrics enabled",
+    "Control plane and node event logs",
+    "Managed Prometheus or Cloud Monitoring container metrics"
+  ],
+  "cost_guardrails": [
+    "Exclude high-volume debug stdout logs from non-production namespaces.",
+    "Use log-based metrics instead of storing full verbose probe streams."
+  ],
+  "diagnostic_fields": [
+    "project_id",
+    "cluster_name",
+    "location",
+    "cluster_mode",
+    "not_ready_nodes",
+    "affected_workloads",
+    "control_plane_version"
+  ]
+}

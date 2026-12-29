@@ -1,0 +1,4 @@
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+service_name    = "gcp-support-case-agent"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/gcp-support-case-agent/agent:latest"

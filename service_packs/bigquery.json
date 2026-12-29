@@ -1,0 +1,54 @@
+{
+  "service_key": "bigquery",
+  "display_name": "BigQuery (Analytics & Data Warehouse)",
+  "api_name": "bigquery.googleapis.com",
+  "classification_id_placeholder": "PLACEHOLDER_CLASSIFICATION_BIGQUERY",
+  "default_priority": "P3",
+  "supports_spof_p1": false,
+  "primary_metrics": [
+    {
+      "metric_type": "bigquery.googleapis.com/job/num_in_flight",
+      "label": "Internal Error Job Failure Rate",
+      "unit": "percent",
+      "presets": {
+        "conservative": 5.0,
+        "standard": 2.0,
+        "sensitive": 0.5
+      }
+    },
+    {
+      "metric_type": "bigquery.googleapis.com/slots/allocated",
+      "label": "Slot Wait / Contention Latency",
+      "unit": "seconds",
+      "presets": {
+        "conservative": 120.0,
+        "standard": 60.0,
+        "sensitive": 20.0
+      }
+    }
+  ],
+  "volume_guard": {
+    "window_minutes": 15,
+    "min_requests": 100,
+    "min_errors": 5,
+    "sustained_duration_minutes": 10
+  },
+  "exclude_codes": ["invalidQuery", "accessDenied", "notFound"],
+  "required_telemetry": [
+    "BigQuery job error count split by internalError vs user query error",
+    "Slot utilization and reservation allocation metrics",
+    "INFORMATION_SCHEMA.JOBS_BY_PROJECT read-only audit access"
+  ],
+  "cost_guardrails": [
+    "Require partition filters and clustering on log/telemetry tables.",
+    "Always enforce maximum_bytes_billed on diagnostic queries."
+  ],
+  "diagnostic_fields": [
+    "project_id",
+    "location",
+    "reservation_id",
+    "job_error_reason",
+    "sample_job_ids",
+    "slot_utilization_pct"
+  ]
+}

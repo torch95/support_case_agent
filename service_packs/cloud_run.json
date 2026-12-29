@@ -1,0 +1,55 @@
+{
+  "service_key": "cloud_run",
+  "display_name": "Cloud Run (Serverless Containers)",
+  "api_name": "run.googleapis.com",
+  "classification_id_placeholder": "PLACEHOLDER_CLASSIFICATION_CLOUD_RUN",
+  "default_priority": "P2",
+  "supports_spof_p1": false,
+  "primary_metrics": [
+    {
+      "metric_type": "run.googleapis.com/request_count",
+      "label": "HTTP 5xx Error Rate",
+      "unit": "percent",
+      "presets": {
+        "conservative": 10.0,
+        "standard": 5.0,
+        "sensitive": 1.0
+      }
+    },
+    {
+      "metric_type": "run.googleapis.com/request_latencies",
+      "label": "p95 Request Latency",
+      "unit": "seconds",
+      "presets": {
+        "conservative": 10.0,
+        "standard": 5.0,
+        "sensitive": 2.0
+      }
+    }
+  ],
+  "volume_guard": {
+    "window_minutes": 10,
+    "min_requests": 500,
+    "min_errors": 25,
+    "sustained_duration_minutes": 5
+  },
+  "exclude_codes": ["499", "404", "401"],
+  "required_telemetry": [
+    "Cloud Run request count, latency, and container instance metrics",
+    "Structured JSON application logs with trace correlation",
+    "Startup probe and OOM event logs"
+  ],
+  "cost_guardrails": [
+    "Exclude health check 200 OK request logs via Cloud Logging exclusion filter.",
+    "Cap log retention and avoid dumping full request bodies into stdout."
+  ],
+  "diagnostic_fields": [
+    "project_id",
+    "service_name",
+    "revision_name",
+    "region",
+    "error_code_breakdown",
+    "latency_p95",
+    "instance_scaling_state"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "service_key": "cloud_sql",
+  "display_name": "Cloud SQL (Managed Relational Databases)",
+  "api_name": "sqladmin.googleapis.com",
+  "classification_id_placeholder": "PLACEHOLDER_CLASSIFICATION_CLOUD_SQL",
+  "default_priority": "P2",
+  "supports_spof_p1": true,
+  "primary_metrics": [
+    {
+      "metric_type": "cloudsql.googleapis.com/database/cpu/utilization",
+      "label": "CPU Saturation",
+      "unit": "percent",
+      "presets": {
+        "conservative": 95.0,
+        "standard": 85.0,
+        "sensitive": 75.0
+      }
+    },
+    {
+      "metric_type": "cloudsql.googleapis.com/database/mysql/replication/seconds_behind_master",
+      "label": "Replica Lag",
+      "unit": "seconds",
+      "presets": {
+        "conservative": 120.0,
+        "standard": 30.0,
+        "sensitive": 10.0
+      }
+    }
+  ],
+  "volume_guard": {
+    "window_minutes": 10,
+    "min_requests": 100,
+    "min_errors": 5,
+    "sustained_duration_minutes": 10
+  },
+  "exclude_codes": ["USER_QUERY_SYNTAX_ERROR"],
+  "required_telemetry": [
+    "Cloud SQL CPU, memory, disk, and connection count metrics",
+    "Query Insights enabled for slow query attribution",
+    "Cloud Audit Logs for failover and maintenance events"
+  ],
+  "cost_guardrails": [
+    "Keep Query Insights retention at default window unless deeper history is required.",
+    "Filter repetitive INFO-level health probe logs from Cloud Logging sinks."
+  ],
+  "diagnostic_fields": [
+    "project_id",
+    "instance_id",
+    "engine_version",
+    "ha_topology",
+    "cpu_memory_disk_pct",
+    "replication_lag_sec",
+    "recent_maintenance_events"
+  ]
+}

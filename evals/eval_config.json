@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "tool_trajectory_avg_score": 0.9,
+    "response_match_score": 0.8
+  },
+  "regression_thresholds": {
+    "min_pass_rate": 1.0,
+    "max_allowed_failures": 0
+  }
+}
