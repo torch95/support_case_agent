@@ -1,0 +1,32 @@
+steps:
+  - name: "python:3.12-slim"
+    id: "unit-tests-and-golden-evals"
+    entrypoint: "bash"
+    args:
+      - "-c"
+      - |
+        pip install --no-cache-dir -e ".[dev]"
+        ruff check src tests evals agent.py main.py
+        pytest -v
+        python evals/run_evals.py
+
+  - name: "hashicorp/terraform:1.9.8"
+    id: "terraform-validate"
+    dir: "terraform"
+    args: ["validate"]
+    waitFor: ["-"]
+
+  - name: "gcr.io/cloud-builders/docker"
+    id: "build-container"
+    args:
+      - "build"
+      - "-t"
+      - "${_REGION}-docker.pkg.dev/${PROJECT_ID}/${_SERVICE_NAME}/agent:${SHORT_SHA}"
+      - "."
+
+substitutions:
+  _REGION: "us-central1"
+  _SERVICE_NAME: "gcp-support-case-agent"
+
+options:
+  logging: CLOUD_LOGGING_ONLY
