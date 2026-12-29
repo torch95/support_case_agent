@@ -73,18 +73,18 @@ def _parse_bool(raw: str | None, default: bool = False) -> bool:
 
 @dataclass(frozen=True)
 class ModelRoutingConfig:
-    """Strategic model routing assigning tasks to Flash or Pro Gemini tiers.
+    """Strategic model routing assigning tasks to Gemini Helium or Gemini Neon tiers.
 
     Explicitly pins model versions rather than floating aliases for production stability.
     """
 
-    fast_model: str = "gemini-2.5-flash"
-    reasoning_model: str = "gemini-2.5-pro"
+    fast_model: str = "gemini-helium"
+    reasoning_model: str = "gemini-4-neon"
 
     def model_for_role(self, role: str) -> str:
-        """Route fast discovery/config/eval roles to Flash and planning/RCA roles to Pro."""
-        pro_roles = {"coordinator", "threshold_advisor", "case_lifecycle_planner"}
-        return self.reasoning_model if role in pro_roles else self.fast_model
+        """Route fast discovery/config/eval roles to Helium and planning/RCA roles to Neon."""
+        reasoning_roles = {"coordinator", "threshold_advisor", "case_lifecycle_planner"}
+        return self.reasoning_model if role in reasoning_roles else self.fast_model
 
 
 @dataclass(frozen=True)
@@ -131,8 +131,8 @@ class AppConfig:
                 "GEMINI_API_KEY_SECRET_ID", "support-agent-gemini-api-key"
             ),
             models=ModelRoutingConfig(
-                fast_model=os.environ.get("MODEL_FAST", "gemini-2.5-flash"),
-                reasoning_model=os.environ.get("MODEL_REASONING", "gemini-2.5-pro"),
+                fast_model=os.environ.get("MODEL_FAST", "gemini-helium"),
+                reasoning_model=os.environ.get("MODEL_REASONING", "gemini-4-neon"),
             ),
             session_db_url=os.environ.get(
                 "SESSION_DB_URL", "sqlite+aiosqlite:///./support_agent_sessions.db"

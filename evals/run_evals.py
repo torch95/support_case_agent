@@ -261,10 +261,10 @@ def evaluate_case(case: dict[str, Any]) -> tuple[bool, str]:
     if kind == "routing":
         routing = ModelRoutingConfig()
         ok = (
-            "pro" in routing.model_for_role("coordinator")
-            and "pro" in routing.model_for_role("threshold_advisor")
-            and "flash" in routing.model_for_role("discovery_specialist")
-            and "flash" in routing.model_for_role("automation_builder")
+            routing.model_for_role("coordinator") == "gemini-4-neon"
+            and routing.model_for_role("threshold_advisor") == "gemini-4-neon"
+            and routing.model_for_role("discovery_specialist") == "gemini-helium"
+            and routing.model_for_role("automation_builder") == "gemini-helium"
         )
         return ok, "ok" if ok else "routing mismatch"
 

@@ -28,12 +28,12 @@ class FakeSecretProvider:
 class OrchestrationAndAppTest(unittest.TestCase):
     def test_strategic_model_routing_pins_versions(self) -> None:
         routing = ModelRoutingConfig()
-        self.assertEqual(routing.model_for_role("coordinator"), "gemini-2.5-pro")
-        self.assertEqual(routing.model_for_role("threshold_advisor"), "gemini-2.5-pro")
-        self.assertEqual(routing.model_for_role("case_lifecycle_planner"), "gemini-2.5-pro")
-        self.assertEqual(routing.model_for_role("discovery_specialist"), "gemini-2.5-flash")
-        self.assertEqual(routing.model_for_role("automation_builder"), "gemini-2.5-flash")
-        self.assertEqual(routing.model_for_role("policy_self_eval_reviewer"), "gemini-2.5-flash")
+        self.assertEqual(routing.model_for_role("coordinator"), "gemini-4-neon")
+        self.assertEqual(routing.model_for_role("threshold_advisor"), "gemini-4-neon")
+        self.assertEqual(routing.model_for_role("case_lifecycle_planner"), "gemini-4-neon")
+        self.assertEqual(routing.model_for_role("discovery_specialist"), "gemini-helium")
+        self.assertEqual(routing.model_for_role("automation_builder"), "gemini-helium")
+        self.assertEqual(routing.model_for_role("policy_self_eval_reviewer"), "gemini-helium")
 
     def test_topology_contains_two_planes(self) -> None:
         spec = describe_topology()

@@ -21,13 +21,13 @@ variable "container_image" {
 }
 
 variable "model_fast" {
-  description = "Fast Gemini model used for triage, diagnostics, and policy review."
+  description = "Fast Gemini model (Gemini Helium) used for discovery, config generation, and policy self-evaluation."
   type        = string
-  default     = "gemini-2.5-flash"
+  default     = "gemini-helium"
 }
 
 variable "model_reasoning" {
-  description = "Reasoning Gemini model used for coordination and remediation planning."
+  description = "Reasoning Gemini model (Gemini Neon) used for coordination, threshold advising, and lifecycle planning."
   type        = string
-  default     = "gemini-2.5-pro"
+  default     = "gemini-4-neon"
 }

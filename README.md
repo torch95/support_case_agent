@@ -36,7 +36,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the Mermaid two-plane diagram.
 | | Persistent Session State | ADK `DatabaseSessionService` + SQLite `PersistentMemoryStore` + `IdempotencyAndCircuitBreaker` |
 | | Async Memory Operations | `AsyncMemoryConsolidationWorker` (`asyncio.Queue` + `asyncio.to_thread`) |
 | **Orchestration & Logic** | Multi-Agent Patterns | Coordinator + `SequentialAgent` + `ParallelAgent` in [`src/support_case_agent/agents.py`](src/support_case_agent/agents.py) |
-| | Strategic Model Routing | Pinned `gemini-2.5-flash` (discovery, config, self-eval) vs `gemini-2.5-pro` (coordinator, thresholds, lifecycle) |
+| | Strategic Model Routing | Pinned `gemini-helium` (discovery, config, self-eval) vs `gemini-4-neon` (coordinator, thresholds, lifecycle) |
 | | Guardrails & Policy Plugins | `GuardrailPolicyPlugin` (injection, `P0` block, `testCase` bypass block, PII scrub) + `policy_self_eval_reviewer` |
 | | Human-in-the-Loop Hooks | `require_confirmation=True` + `tool_context.request_confirmation(...)` on telemetry `apply` and priority patches |
 | **Observability & Tracing** | Structured JSON Logging | `JsonLogFormatter` & `StructuredLogger` in [`src/support_case_agent/observability.py`](src/support_case_agent/observability.py) |
